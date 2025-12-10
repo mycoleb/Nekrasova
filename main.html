@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lilliana Nekrasova | Gothic Artist</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --blood-red: #8B0000;
+            --deep-black: #0a0a0a;
+            --shadow-purple: #1a0a1a;
+            --bone-white: #e8e4dc;
+            --silver: #c0c0c0;
+            --midnight: #0d0d12;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--deep-black) 0%, var(--shadow-purple) 50%, var(--midnight) 100%);
+            color: var(--bone-white);
+            font-family: 'Cormorant Garamond', serif;
+            line-height: 1.7;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated background texture */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(139, 0, 0, 0.03) 2px, rgba(139, 0, 0, 0.03) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(139, 0, 0, 0.03) 2px, rgba(139, 0, 0, 0.03) 4px);
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.5;
+        }
+
+        /* Floating particles */
+        .particle {
+            position: fixed;
+            background: var(--blood-red);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.1;
+            animation: float linear infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.1;
+            }
+            90% {
+                opacity: 0.1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Header */
+        header {
+            padding: 3rem 0;
+            text-align: center;
+            position: relative;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .artist-name {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.5rem, 8vw, 6rem);
+            font-weight: 900;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--bone-white) 0%, var(--silver) 50%, var(--blood-red) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            position: relative;
+            display: inline-block;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% {
+                filter: brightness(1);
+            }
+            50% {
+                filter: brightness(1.3);
+            }
+        }
+
+        .artist-title {
+            font-size: 1.5rem;
+            letter-spacing: 0.3em;
+            color: var(--silver);
+            font-weight: 300;
+            font-style: italic;
+            text-transform: lowercase;
+            margin-bottom: 2rem;
+        }
+
+        .divider {
+            width: 200px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--blood-red), transparent);
+            margin: 2rem auto;
+            position: relative;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '◆';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--blood-red);
+            font-size: 0.8rem;
+        }
+
+        .divider::before {
+            left: -20px;
+        }
+
+        .divider::after {
+            right: -20px;
+        }
+
+        /* Bio Section */
+        .bio {
+            max-width: 800px;
+            margin: 4rem auto;
+            text-align: center;
+            font-size: 1.2rem;
+            line-height: 2;
+            padding: 3rem;
+            background: rgba(26, 10, 26, 0.6);
+            border: 1px solid rgba(139, 0, 0, 0.3);
+            border-radius: 2px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            position: relative;
+            animation: fadeIn 1s ease-out 0.3s backwards;
+        }
+
+        .bio::before,
+        .bio::after {
+            content: '"';
+            position: absolute;
+            font-family: 'Cinzel', serif;
+            font-size: 4rem;
+            color: var(--blood-red);
+            opacity: 0.3;
+        }
+
+        .bio::before {
+            top: -10px;
+            left: 20px;
+        }
+
+        .bio::after {
+            bottom: -30px;
+            right: 20px;
+        }
+
+        /* Gallery */
+        .gallery-section {
+            margin: 6rem 0;
+            animation: fadeIn 1s ease-out 0.6s backwards;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            text-align: center;
+            margin-bottom: 4rem;
+            letter-spacing: 0.1em;
+            color: var(--bone-white);
+            position: relative;
+            text-transform: uppercase;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .artwork {
+            position: relative;
+            overflow: hidden;
+            border: 2px solid rgba(139, 0, 0, 0.3);
+            background: var(--midnight);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            animation: fadeInUp 0.8s ease-out backwards;
+        }
+
+        .artwork:nth-child(1) { animation-delay: 0.8s; }
+        .artwork:nth-child(2) { animation-delay: 1s; }
+        .artwork:nth-child(3) { animation-delay: 1.2s; }
+        .artwork:nth-child(4) { animation-delay: 1.4s; }
+
+        .artwork::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent 0%, rgba(139, 0, 0, 0.3) 100%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: 1;
+        }
+
+        .artwork:hover::before {
+            opacity: 1;
+        }
+
+        .artwork:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--blood-red);
+            box-shadow: 0 20px 60px rgba(139, 0, 0, 0.4);
+        }
+
+        .artwork-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .artwork:hover .artwork-image {
+            transform: scale(1.1);
+        }
+
+        .artwork-title {
+            padding: 1.5rem;
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            letter-spacing: 0.05em;
+            text-align: center;
+            background: rgba(10, 10, 10, 0.9);
+            position: relative;
+            z-index: 2;
+            border-top: 1px solid rgba(139, 0, 0, 0.3);
+        }
+
+        /* Contact Section */
+        .contact {
+            max-width: 600px;
+            margin: 6rem auto;
+            text-align: center;
+            padding: 3rem;
+            background: rgba(26, 10, 26, 0.4);
+            border: 1px solid rgba(139, 0, 0, 0.3);
+            animation: fadeIn 1s ease-out 1.6s backwards;
+        }
+
+        .contact-info {
+            font-size: 1.2rem;
+            margin: 2rem 0;
+            color: var(--silver);
+        }
+
+        .contact-info a {
+            color: var(--blood-red);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            font-style: italic;
+        }
+
+        .contact-info a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--blood-red);
+            transition: width 0.3s ease;
+        }
+
+        .contact-info a:hover::after {
+            width: 100%;
+        }
+
+        .contact-info a:hover {
+            color: var(--bone-white);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 6rem;
+            border-top: 1px solid rgba(139, 0, 0, 0.2);
+            font-size: 0.9rem;
+            color: var(--silver);
+            opacity: 0.7;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+
+            .bio {
+                padding: 2rem;
+                font-size: 1.1rem;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .artwork-image {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="artist-name">Lilliana Nekrasova</h1>
+            <p class="artist-title">contemporary gothic artist</p>
+            <div class="divider"></div>
+        </header>
+
+        <section class="bio">
+            <p>Lilliana Nekrasova explores the intersection of beauty and darkness, where shadows breathe and light trembles. Their work delves into the gothic sublime—a world where decay becomes poetry and melancholy transforms into transcendence. Each piece is an invitation to confront the uncomfortable elegance of our mortality.</p>
+        </section>
+
+        <section class="gallery-section">
+            <h2 class="section-title">Selected Works</h2>
+            <div class="gallery">
+                <div class="artwork">
+                    <img src="fourExample.png" alt="Four Example artwork" class="artwork-image">
+                    <div class="artwork-title">Quartet of Shadows</div>
+                </div>
+                <div class="artwork">
+                    <img src="oneExample.png" alt="One Example artwork" class="artwork-image">
+                    <div class="artwork-title">Solitary Descent</div>
+                </div>
+                <div class="artwork">
+                    <img src="threeExample.png" alt="Three Example artwork" class="artwork-image">
+                    <div class="artwork-title">Trinity of Thorns</div>
+                </div>
+                <div class="artwork">
+                    <img src="twoExample.png" alt="Two Example artwork" class="artwork-image">
+                    <div class="artwork-title">Dual Requiem</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact">
+            <h2 class="section-title" style="font-size: 2rem; margin-bottom: 2rem;">Commission & Inquiries</h2>
+            <div class="divider"></div>
+            <div class="contact-info">
+                <p>For commissions, exhibitions, or acquisitions:</p>
+                <p><a href="mailto:studio@lilliana-nekrasova.com">studio@lilliana-nekrasova.com</a></p>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2025 Lilliana Nekrasova. All rights reserved.</p>
+            <p style="margin-top: 0.5rem; font-style: italic;">Where darkness meets divinity.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const particleCount = 20;
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                const size = Math.random() * 4 + 1;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 15 + 10) + 's';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                
+                document.body.appendChild(particle);
+            }
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Add parallax effect to header
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const header = document.querySelector('header');
+            if (header) {
+                header.style.transform = `translateY(${scrolled * 0.3}px)`;
+                header.style.opacity = 1 - (scrolled / 500);
+            }
+        });
+
+        // Initialize
+        createParticles();
+
+        // Add cursor glow effect
+        document.addEventListener('mousemove', (e) => {
+            const glow = document.createElement('div');
+            glow.style.position = 'fixed';
+            glow.style.left = e.clientX + 'px';
+            glow.style.top = e.clientY + 'px';
+            glow.style.width = '100px';
+            glow.style.height = '100px';
+            glow.style.background = 'radial-gradient(circle, rgba(139, 0, 0, 0.1) 0%, transparent 70%)';
+            glow.style.pointerEvents = 'none';
+            glow.style.zIndex = '0';
+            glow.style.transform = 'translate(-50%, -50%)';
+            document.body.appendChild(glow);
+            
+            setTimeout(() => glow.remove(), 1000);
+        });
+    </script>
+</body>
+</html>
